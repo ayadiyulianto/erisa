@@ -97,14 +97,15 @@ async function init() {
     projectId: fb.projectId,
     appId: fb.appId
   });
-  const db = sdk.getFirestore(app);
+  const db = fb.database ? sdk.getFirestore(app, fb.database) : sdk.getFirestore(app);
   const col = sdk.collection(db, fb.collection || "wishes");
 
   list.appendChild(emptyItem("Memuat ucapan…"));
   sdk.onSnapshot(
     sdk.query(col, sdk.orderBy("createdAt", "desc"), sdk.limit(100)),
     (snap) => render(snap.docs),
-    () => {
+    (err) => {
+      console.error("[Kartu Ucapan] load failed:", err && err.code, err);
       list.replaceChildren(emptyItem("Gagal memuat ucapan."));
     }
   );
@@ -125,6 +126,7 @@ async function init() {
       setStatus("Terima kasih atas ucapan & doanya!");
       toast("Ucapan terkirim ✓");
     } catch (err) {
+      console.error("[Kartu Ucapan] send failed:", err && err.code, err);
       setStatus("Gagal mengirim ucapan. Coba lagi.", true);
     } finally {
       setTimeout(() => { submitBtn.disabled = false; }, 3000);

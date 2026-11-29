@@ -9,7 +9,7 @@ Sections: Cover (personal guest name) → QS. Ar-Rum: 21 → Kedua Mempelai → 
 Add `?to=` with the guest's name (use `+` or `%20` for spaces, `%26` for `&`):
 
 ```
-https://<username>.github.io/erisa/?to=Bapak+Budi+%26+Keluarga
+https://erisa.ayadiyulianto.my.id/?to=Bapak+Budi+%26+Keluarga
 ```
 
 `?kepada=` works as well. With no parameter, the cover shows "Tamu Undangan".
@@ -39,8 +39,10 @@ Gift accounts, the gift address and all photos are **placeholders**. Replace the
      authDomain: "your-project.firebaseapp.com"
      projectId: "your-project"
      appId: "1:...:web:..."
+     database: ""        # Firestore database ID; "" = (default)
      collection: "wishes"
    ```
+   If you created a **named** database (for example `erisa-ayadiyulianto-my-id`), put its ID in `database`. Publish the rules on that same database.
    These web keys are meant to be public. The security rules are what protect the data: anyone can read wishes and add new ones with a name of up to 50 characters and a message of up to 500, and nobody can edit or delete them from the site.
 5. To delete inappropriate wishes, use the Firebase Console (Firestore → `wishes`).
 
@@ -59,7 +61,7 @@ Browsers block autoplay, so the music starts when the guest taps **Buka Undangan
 ```bash
 bundle install
 bundle exec jekyll serve
-# open http://localhost:4000/erisa/?to=Nama+Tamu
+# open http://localhost:4000/?to=Nama+Tamu
 ```
 
 ## Publish on GitHub Pages
@@ -67,4 +69,7 @@ bundle exec jekyll serve
 1. Push this repo to GitHub as `erisa`.
 2. **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 3. Each push to `main` runs [`.github/workflows/pages.yml`](.github/workflows/pages.yml), which builds the site with Jekyll 4 and deploys it.
-4. The site is served at `https://<username>.github.io/erisa/`. The workflow sets the base URL automatically, so a custom domain also works.
+4. Custom subdomain `erisa.ayadiyulianto.my.id`:
+   - DNS: add a `CNAME` record named `erisa` pointing to `ayadiyulianto.github.io` (no `/erisa`).
+   - GitHub: in **Settings → Pages → Custom domain**, enter `erisa.ayadiyulianto.my.id` and save. Once the DNS check passes, tick **Enforce HTTPS**.
+   - `_config.yml` keeps `baseurl: ""` because the site is served at the root of the subdomain.
