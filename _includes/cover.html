@@ -1,0 +1,21 @@
+{%- assign w = site.data.wedding -%}
+<section class="cover" id="cover" aria-label="Sampul undangan">
+  {% include corners.html pos="tl tr bl br" %}
+  <div class="cover__inner">
+    <p class="eyebrow">The Wedding of</p>
+    <div class="monogram" aria-hidden="true">
+      <span>{{ w.groom.nickname | slice: 0 }}</span><i>&amp;</i><span>{{ w.bride.nickname | slice: 0 }}</span>
+    </div>
+    <h1 class="script cover__names">{{ w.groom.nickname }} <span>&amp;</span> {{ w.bride.nickname }}</h1>
+    <p class="cover__date">{{ w.event.day }}, {{ w.event.date_text }}</p>
+    {% include divider.html %}
+    <div class="cover__guest">
+      <p>Kepada Yth. Bapak/Ibu/Saudara/i</p>
+      <p class="guest-name" id="guest-name">{{ w.default_guest }}</p>
+      <small>Mohon maaf apabila ada kesalahan penulisan nama dan gelar</small>
+    </div>
+    <button class="btn btn--primary" id="open-invitation" type="button">
+      <svg class="icon"><use href="#i-mail"/></svg> Buka Undangan
+    </button>
+  </div>
+</section>

@@ -1,0 +1,28 @@
+{%- assign e = site.data.wedding.event -%}
+<section class="section event" id="acara">
+  {% include corners.html pos="tl br" %}
+  <header class="section__head" data-reveal>
+    <h2 class="script title">Waktu &amp; Tempat</h2>
+    {% include divider.html %}
+  </header>
+  <div class="card card--event" data-reveal>
+    <h3 class="event__title">{{ e.title }}</h3>
+    <div class="event__date">
+      <span class="event__day">{{ e.day }}</span>
+      <span class="event__num">{{ e.date_num }}</span>
+      <span class="event__month">{{ e.month_year }}</span>
+    </div>
+    <p class="event__time">{{ e.time_text }}</p>
+    <div class="event__venue">
+      <svg class="icon icon--lg"><use href="#i-pin"/></svg>
+      <strong>{{ e.venue }}</strong>
+      <span>{{ e.address }}</span>
+    </div>
+    <div class="map">
+      <iframe title="Peta lokasi {{ e.venue }}" src="https://maps.google.com/maps?q={{ e.maps_query | url_encode }}&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    </div>
+    <a class="btn btn--primary" href="{{ e.maps_url }}" target="_blank" rel="noopener">
+      <svg class="icon"><use href="#i-pin"/></svg> Buka Google Maps
+    </a>
+  </div>
+</section>

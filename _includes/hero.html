@@ -1,0 +1,11 @@
+{%- assign w = site.data.wedding -%}
+<section class="section hero" id="home">
+  {% include corners.html pos="tl tr" %}
+  <div class="hero__frame" data-reveal="zoom">
+    <p class="eyebrow">Akad Nikah</p>
+    <h2 class="script hero__names">{{ w.groom.nickname }}<span>&amp;</span>{{ w.bride.nickname }}</h2>
+    {% include divider.html %}
+    <p class="hero__date">{{ w.event.day }} · {{ w.event.date_text }}</p>
+  </div>
+  <p class="hero__scroll" data-reveal>Gulir ke bawah</p>
+</section>

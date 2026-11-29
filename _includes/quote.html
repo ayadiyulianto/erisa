@@ -1,0 +1,10 @@
+{%- assign q = site.data.wedding.quote -%}
+<section class="section quote" id="quote">
+  <div class="card card--quote" data-reveal>
+    <svg class="card__flower" viewBox="0 0 100 100" aria-hidden="true"><use href="#flower-deep" width="100" height="100"/></svg>
+    <p class="arabic" lang="ar" dir="rtl">{{ q.arabic }}</p>
+    {% include divider.html %}
+    <p class="translation">“{{ q.translation }}”</p>
+    <p class="source">{{ q.source }}</p>
+  </div>
+</section>

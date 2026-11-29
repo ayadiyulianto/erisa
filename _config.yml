@@ -1,0 +1,36 @@
+title: "The Wedding of Adi & Erisa"
+description: "Undangan Akad Nikah Adi Yulianto & Erisa Santika — Minggu, 7 Februari 2027, Masjid Istiqlal Jakarta."
+lang: id
+# GitHub Pages project site: https://<username>.github.io/erisa/
+# If you use a custom domain or a <username>.github.io repo, set baseurl to ""
+baseurl: "/erisa"
+url: ""
+
+# Firebase Firestore config for "Kartu Ucapan" (wishes).
+# Firebase Console > Project settings > Your apps > Web app > SDK setup and configuration.
+# These web keys are public by design; data is protected by firestore.rules.
+firebase:
+  apiKey: "AIzaSyDrur75_Rqx9AD0NfrTfcjKTTjo9mjQa2E"
+  authDomain: "rafflesia-cipta-aplika.firebaseapp.com"
+  projectId: "rafflesia-cipta-aplika"
+  storageBucket: "rafflesia-cipta-aplika.firebasestorage.app"
+  messagingSenderId: "1058484332600"
+  appId: "1:1058484332600:web:cd90554d01b573d23b1ecd"
+  collection: "wishes"
+
+music:
+  file: "/assets/audio/gymnopedie-no-1.mp3"
+  credit: "“Gymnopédie No. 1” — Erik Satie, performed by Kevin MacLeod (incompetech.com), CC BY 3.0"
+  credit_url: "https://creativecommons.org/licenses/by/3.0/"
+
+sass:
+  style: compressed
+
+exclude:
+  - README.md
+  - LICENSE
+  - Gemfile
+  - Gemfile.lock
+  - firestore.rules
+  - vendor
+  - .bundle

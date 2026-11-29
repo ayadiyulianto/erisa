@@ -1,0 +1,67 @@
+# All invitation content lives here. Edit freely.
+
+short_names: "Adi & Erisa"
+default_guest: "Tamu Undangan"
+
+quote:
+  arabic: "وَمِنْ آيٰتِهٖٓ اَنْ خَلَقَ لَكُمْ مِّنْ اَنْفُسِكُمْ اَزْوَاجًا لِّتَسْكُنُوْٓا اِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَّوَدَّةً وَّرَحْمَةً ۗاِنَّ فِيْ ذٰلِكَ لَاٰيٰتٍ لِّقَوْمٍ يَّتَفَكَّرُوْنَ"
+  translation: "Di antara tanda-tanda (kebesaran)-Nya ialah bahwa Dia menciptakan pasangan-pasangan untukmu dari (jenis) dirimu sendiri agar kamu merasa tenteram kepadanya. Dia menjadikan di antara kamu rasa cinta dan kasih sayang. Sesungguhnya pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir."
+  source: "QS. Ar-Rum: 21"
+
+groom:
+  name: "Adi Yulianto"
+  nickname: "Adi"
+  relation: "Putra dari"
+  father: "Bapak Satimo"
+  mother: "Ibu Saji"
+  instagram: "ayadiyulianto_"
+  photo: "/assets/img/groom.svg"
+
+bride:
+  name: "Erisa Santika"
+  nickname: "Erisa"
+  relation: "Putri dari"
+  father: "Bapak Asep Wahyudin"
+  mother: "Ibu Nuryani"
+  instagram: "erisa_santika"
+  photo: "/assets/img/bride.svg"
+
+event:
+  title: "Akad Nikah"
+  day: "Minggu"
+  date_text: "7 Februari 2027"
+  date_num: "07"
+  month_year: "Februari 2027"
+  time_text: "08.00 WIB — Selesai" # placeholder, update when confirmed
+  # ISO start/end used by countdown & Google Calendar
+  start: "2027-02-07T08:00:00+07:00"
+  end: "2027-02-07T10:00:00+07:00"
+  venue: "Masjid Istiqlal"
+  address: "Jl. Taman Wijaya Kusuma, Ps. Baru, Kecamatan Sawah Besar, Kota Jakarta Pusat, DKI Jakarta 10710"
+  maps_query: "Masjid Istiqlal Jakarta"
+  maps_url: "https://www.google.com/maps/search/?api=1&query=Masjid+Istiqlal+Jakarta"
+
+# Placeholder photos — replace files in assets/img/gallery/ and update the list.
+gallery:
+  - /assets/img/gallery/moment-1.svg
+  - /assets/img/gallery/moment-2.svg
+  - /assets/img/gallery/moment-3.svg
+  - /assets/img/gallery/moment-4.svg
+  - /assets/img/gallery/moment-5.svg
+  - /assets/img/gallery/moment-6.svg
+
+gift:
+  intro: "Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun jika memberi adalah ungkapan tanda kasih, Anda dapat memberi kado secara cashless."
+  # Placeholder accounts — replace with real details.
+  accounts:
+    - bank: "BCA"
+      number: "1234567890"
+      holder: "Adi Yulianto"
+    - bank: "Mandiri"
+      number: "0987654321"
+      holder: "Erisa Santika"
+  address:
+    recipient: "Adi Yulianto"
+    text: "Jl. Contoh Alamat No. 1, Jakarta" # placeholder
+
+thanks: "Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu. Atas kehadiran dan doa restunya, kami ucapkan terima kasih."

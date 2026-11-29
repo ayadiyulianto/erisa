@@ -1,0 +1,33 @@
+{%- assign g = site.data.wedding.gift -%}
+<section class="section gift" id="hadiah">
+  <header class="section__head" data-reveal>
+    <h2 class="script title">Wedding Gift</h2>
+    {% include divider.html %}
+    <p class="lead">{{ g.intro }}</p>
+  </header>
+  <button class="btn btn--primary" id="gift-toggle" type="button" aria-expanded="false" aria-controls="gift-list" data-reveal>
+    <svg class="icon"><use href="#i-gift"/></svg> Kirim Hadiah
+  </button>
+  <div class="gift__list" id="gift-list" hidden>
+    {%- for a in g.accounts -%}
+    <div class="card card--gift">
+      <p class="gift__bank">{{ a.bank }}</p>
+      <p class="gift__number">{{ a.number }}</p>
+      <p class="gift__holder">a.n. {{ a.holder }}</p>
+      <button class="btn btn--ghost btn--sm" type="button" data-copy="{{ a.number }}">
+        <svg class="icon"><use href="#i-copy"/></svg> Salin No. Rekening
+      </button>
+    </div>
+    {%- endfor -%}
+    {%- if g.address -%}
+    <div class="card card--gift">
+      <p class="gift__bank">Kirim Kado</p>
+      <p class="gift__holder">Penerima: {{ g.address.recipient }}</p>
+      <p class="gift__address">{{ g.address.text }}</p>
+      <button class="btn btn--ghost btn--sm" type="button" data-copy="{{ g.address.text }}">
+        <svg class="icon"><use href="#i-copy"/></svg> Salin Alamat
+      </button>
+    </div>
+    {%- endif -%}
+  </div>
+</section>

@@ -1,0 +1,15 @@
+<section class="section gallery" id="galeri">
+  {% include corners.html pos="tr bl" %}
+  <header class="section__head" data-reveal>
+    <h2 class="script title">Our Moments</h2>
+    {% include divider.html %}
+    <p class="lead">Sepenggal kisah yang kami rangkai bersama.</p>
+  </header>
+  <div class="gallery__grid">
+    {%- for img in site.data.wedding.gallery -%}
+    <button class="gallery__item" type="button" data-reveal="zoom" data-index="{{ forloop.index0 }}" aria-label="Lihat foto {{ forloop.index }}">
+      <img src="{{ img | relative_url }}" alt="Momen {{ forloop.index }}" loading="lazy">
+    </button>
+    {%- endfor -%}
+  </div>
+</section>

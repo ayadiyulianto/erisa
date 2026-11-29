@@ -1,0 +1,13 @@
+{%- assign w = site.data.wedding -%}
+<section class="section couple" id="mempelai">
+  {% include corners.html pos="tr bl" %}
+  <header class="section__head" data-reveal>
+    <p class="eyebrow">Assalamu’alaikum Warahmatullahi Wabarakatuh</p>
+    <h2 class="script title">Kedua Mempelai</h2>
+    {% include divider.html %}
+    <p class="lead">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan akad nikah putra-putri kami:</p>
+  </header>
+  {% include person.html person=w.groom reveal="left" %}
+  <div class="ampersand script" data-reveal="zoom" aria-hidden="true">&amp;</div>
+  {% include person.html person=w.bride reveal="right" %}
+</section>

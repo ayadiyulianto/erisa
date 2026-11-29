@@ -1,0 +1,21 @@
+<section class="section wishes" id="ucapan">
+  {% include corners.html pos="tl br" %}
+  <header class="section__head" data-reveal>
+    <h2 class="script title">Kartu Ucapan</h2>
+    {% include divider.html %}
+    <p class="lead">Kirimkan doa &amp; ucapan terbaik untuk kedua mempelai.</p>
+  </header>
+  <form class="card wish-form" id="wish-form" data-reveal novalidate>
+    <label for="wish-name">Nama</label>
+    <input id="wish-name" name="name" type="text" maxlength="50" required autocomplete="name" placeholder="Nama Anda">
+    <label for="wish-message">Ucapan</label>
+    <textarea id="wish-message" name="message" rows="4" maxlength="500" required placeholder="Tulis ucapan &amp; doa"></textarea>
+    <div class="wish-form__foot">
+      <small id="wish-count">0/500</small>
+      <button class="btn btn--primary" type="submit" id="wish-submit">Kirim Ucapan</button>
+    </div>
+    <p class="wish-form__status" id="wish-status" role="status"></p>
+  </form>
+  <p class="wishes__total" id="wish-total"></p>
+  <ul class="wish-list" id="wish-list" aria-live="polite"></ul>
+</section>

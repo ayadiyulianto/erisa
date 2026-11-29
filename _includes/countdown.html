@@ -1,0 +1,21 @@
+{%- assign w = site.data.wedding -%}
+<section class="section countdown" id="countdown">
+  <header class="section__head" data-reveal>
+    <h2 class="script title">Menuju Hari Bahagia</h2>
+    {% include divider.html %}
+  </header>
+  <div class="timer" id="timer" data-reveal="zoom" role="timer" aria-live="off">
+    <div class="timer__box"><span data-unit="days">00</span><small>Hari</small></div>
+    <div class="timer__box"><span data-unit="hours">00</span><small>Jam</small></div>
+    <div class="timer__box"><span data-unit="minutes">00</span><small>Menit</small></div>
+    <div class="timer__box"><span data-unit="seconds">00</span><small>Detik</small></div>
+  </div>
+  <p class="timer__done" id="timer-done" hidden>Hari bahagia telah tiba ✿</p>
+  <a class="btn btn--ghost" id="add-calendar" data-reveal target="_blank" rel="noopener"
+     data-title="{{ w.event.title }} {{ w.groom.nickname }} &amp; {{ w.bride.nickname }}"
+     data-start="{{ w.event.start }}" data-end="{{ w.event.end }}"
+     data-location="{{ w.event.venue }}, {{ w.event.address }}"
+     href="https://calendar.google.com/calendar/">
+    <svg class="icon"><use href="#i-calendar"/></svg> Simpan ke Kalender
+  </a>
+</section>

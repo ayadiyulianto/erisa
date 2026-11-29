@@ -1,0 +1,13 @@
+{%- assign p = include.person -%}
+<article class="person" data-reveal="{{ include.reveal }}">
+  <div class="person__photo">
+    <svg class="person__ring" viewBox="0 0 300 300" aria-hidden="true"><use href="#corner"/></svg>
+    <svg class="person__ring person__ring--b" viewBox="0 0 300 300" aria-hidden="true"><use href="#corner"/></svg>
+    <img src="{{ p.photo | relative_url }}" alt="Foto {{ p.name }}" loading="lazy" width="400" height="500">
+  </div>
+  <h3 class="script person__name">{{ p.name }}</h3>
+  <p class="person__parents">{{ p.relation }}<br><strong>{{ p.father }}</strong> &amp; <strong>{{ p.mother }}</strong></p>
+  <a class="btn btn--ghost btn--sm" href="https://instagram.com/{{ p.instagram }}" target="_blank" rel="noopener">
+    <svg class="icon"><use href="#i-instagram"/></svg> @{{ p.instagram }}
+  </a>
+</article>

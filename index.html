@@ -1,0 +1,28 @@
+---
+layout: default
+---
+{% include cover.html %}
+
+<div class="butterflies" aria-hidden="true">
+  {% include butterfly.html class="b1" %}
+  {% include butterfly.html class="b2" %}
+  {% include butterfly.html class="b3" %}
+  {% include butterfly.html class="b4" %}
+</div>
+
+<main id="invitation" class="invitation">
+  {% include hero.html %}
+  {% include quote.html %}
+  {% include couple.html %}
+  {% include event.html %}
+  {% include countdown.html %}
+  {% include gallery.html %}
+  {% include gift.html %}
+  {% include wishes.html %}
+  {% include thanks.html %}
+</main>
+
+{% include music.html %}
+{% include nav.html %}
+{% include lightbox.html %}
+<div class="toast" id="toast" role="status" aria-live="polite"></div>

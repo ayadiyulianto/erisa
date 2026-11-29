@@ -1,0 +1,4 @@
+{%- assign pos = include.pos | default: "tl br" | split: " " -%}
+{%- for p in pos -%}
+<svg class="corner corner--{{ p }}" viewBox="0 0 300 300" aria-hidden="true"><use href="#corner"/></svg>
+{%- endfor -%}
