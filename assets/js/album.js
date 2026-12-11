@@ -20,6 +20,7 @@ import {
   loadFonts,
   toBlob,
 } from "./album-image.js";
+import { looksLikePhone, lookupGuest } from "./guests.js";
 
 const MAX_NAME = 50;
 const GALLERY_LIMIT = 50;
@@ -194,11 +195,18 @@ document.addEventListener("visibilitychange", () => {
 // ---------- Name step ----------
 function initName() {
   const params = new URLSearchParams(location.search);
-  const fromUrl = cleanName(params.get("to") || params.get("kepada"), MAX_NAME);
+  const to = params.get("to") || params.get("kepada") || "";
   const saved = cleanName(store.get("album:name"), MAX_NAME);
   if (saved) return startStudio(saved);
-  el.nameInput.value = fromUrl;
   el.nameStep.hidden = false;
+  if (!looksLikePhone(to)) {
+    el.nameInput.value = cleanName(to, MAX_NAME);
+    return;
+  }
+  // ?to=<phone number>: fill in the guest's name once found, unless they're already typing.
+  lookupGuest(cfg, to).then((name) => {
+    if (name && !el.nameInput.value) el.nameInput.value = cleanName(name, MAX_NAME);
+  });
 }
 
 el.nameStep.addEventListener("submit", (e) => {

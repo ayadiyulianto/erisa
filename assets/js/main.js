@@ -19,17 +19,6 @@
   }
   window.weddingToast = toast;
 
-  // ---------- Guest name from URL (?to=Nama or ?kepada=Nama) ----------
-  var params = new URLSearchParams(window.location.search);
-  var guest = (params.get("to") || params.get("kepada") || "").replace(/\s+/g, " ").trim().slice(0, 80);
-  if (guest) {
-    $("#guest-name").textContent = guest; // textContent => never parsed as HTML
-    var nameInput = $("#wish-name");
-    if (nameInput) nameInput.value = guest.slice(0, 50);
-    var albumLink = $("#album-link");
-    if (albumLink) albumLink.href += "?to=" + encodeURIComponent(guest.slice(0, 50));
-  }
-
   // ---------- Music ----------
   var audio = $("#bg-music");
   var musicBtn = $("#music-toggle");

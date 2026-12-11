@@ -98,7 +98,7 @@ async function init() {
     appId: fb.appId
   });
   const db = fb.database ? sdk.getFirestore(app, fb.database) : sdk.getFirestore(app);
-  const col = sdk.collection(db, fb.collection || "wishes");
+  const col = sdk.collection(db, (config.wishes && config.wishes.collection) || "wishes");
 
   list.appendChild(emptyItem("Memuat ucapan…"));
   sdk.onSnapshot(

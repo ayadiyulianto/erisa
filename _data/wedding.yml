@@ -41,6 +41,33 @@ event:
   maps_query: "Masjid Istiqlal Jakarta"
   maps_url: "https://www.google.com/maps/search/?api=1&query=Masjid+Istiqlal+Jakarta"
 
+# WhatsApp message sent from /admin/ (tab Tamu). {nama} and {link} are filled in for each guest.
+# In WhatsApp, _text_ is italic and *text* is bold.
+invite:
+  message: |-
+    Assalamu'alaikum Warahmatullahi Wabarakatuh
+
+    Kepada Yth.
+    Bapak/Ibu/Saudara/i
+    _{nama}_
+
+    Dengan memohon rahmat dan ridho Allah SWT, tanpa mengurangi rasa hormat, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk hadir pada acara pernikahan kami:
+
+    *Adi & Erisa*
+    _Jum'at, 5 Februari 2027_
+
+    Informasi lengkap mengenai acara dapat dilihat melalui tautan berikut:
+    {link}
+
+    Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
+
+    Mohon maaf apabila ada kesalahan penulisan nama dan gelar.
+
+    Wassalamu'alaikum Warahmatullahi Wabarakatuh
+
+    Kami yang berbahagia,
+    _Adi & Erisa_
+
 # Placeholder photos — replace files in assets/img/gallery/ and update the list.
 gallery:
   - /assets/img/gallery/moment-1.svg

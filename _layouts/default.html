@@ -11,10 +11,13 @@
     {
       "eventStart": {{ site.data.wedding.event.start | jsonify }},
       "defaultGuest": {{ site.data.wedding.default_guest | jsonify }},
-      "firebase": {{ site.firebase | jsonify }}
+      "firebase": {{ site.firebase | jsonify }},
+      "wishes": {{ site.wishes | jsonify }},
+      "guests": {{ site.guests | jsonify }}
     }
   </script>
   <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
+  <script type="module" src="{{ '/assets/js/guest-name.js' | relative_url }}"></script>
   <script type="module" src="{{ '/assets/js/wishes.js' | relative_url }}"></script>
 </body>
 </html>

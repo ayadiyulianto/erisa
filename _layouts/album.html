@@ -13,6 +13,11 @@
       "defaultGuest": {{ site.data.wedding.default_guest | jsonify }},
       "firebase": {{ site.firebase | jsonify }},
       "album": {{ site.album | jsonify }},
+      "wishes": {{ site.wishes | jsonify }},
+      "guests": {{ site.guests | jsonify }},
+      {%- if page.url == "/admin/" %}
+      "invite": { "url": {{ '/' | absolute_url | jsonify }}, "message": {{ site.data.wedding.invite.message | jsonify }} },
+      {%- endif %}
       "frameBase": {{ '/assets/img/frames/' | relative_url | jsonify }}
     }
   </script>

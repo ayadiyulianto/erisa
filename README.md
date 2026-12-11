@@ -6,24 +6,32 @@ Sections: Cover (personal guest name) → QS. Ar-Rum: 21 → Kedua Mempelai → 
 
 ## Personal guest link
 
-Add `?to=` with the guest's name (use `+` or `%20` for spaces, `%26` for `&`):
+Each invited guest gets a link with their phone number, made by the [guest list](#guest-list-tab-tamu) on the admin page:
 
 ```
-https://<username>.github.io/<repository>/?to=Bapak+Budi+%26+Keluarga
+https://erisa.ayadiyulianto.my.id/?to=6281234567890
+```
+
+The cover looks the number up and shows the guest's name. If the number isn't on the list, or there's no connection, it shows "Tamu Undangan".
+
+A name works too, with no guest list needed (use `+` or `%20` for spaces, `%26` for `&`):
+
+```
 https://erisa.ayadiyulianto.my.id/?to=Bapak+Budi+%26+Keluarga
 ```
 
-`?kepada=` works as well. With no parameter, the cover shows "Tamu Undangan".
+`?kepada=` does the same as `?to=`.
 
 ## Editing content
 
 | What | Where |
 | --- | --- |
 | Names, parents, Instagram, ayat, event, gifts, thank-you text | [`_data/wedding.yml`](_data/wedding.yml) |
+| WhatsApp invitation message | `invite.message` in [`_data/wedding.yml`](_data/wedding.yml); keep `{nama}` and `{link}` |
 | Couple photos | `assets/img/groom.*`, `assets/img/bride.*` (update `photo:` in the data file) |
 | Gallery photos | put files in `assets/img/gallery/` and list them under `gallery:` |
 | Event time | `time_text`, `start`, `end` in `event:` (the countdown and Google Calendar use `start`/`end`) |
-| Link-preview image | replace `assets/img/og.svg` with a JPG/PNG (WhatsApp doesn't show SVG) and update `_layouts/default.html` |
+| Link-preview image | replace `assets/img/og.png` with another PNG of 1200×630 px, ideally under 300 KB (WhatsApp doesn't show SVG). The names, date and venue are drawn into the picture, so redo it if they change |
 | Colours / fonts | variables at the top of [`assets/css/main.scss`](assets/css/main.scss) |
 
 Gift accounts, the gift address and all photos are **placeholders**. Replace them before sharing.
@@ -41,9 +49,9 @@ Gift accounts, the gift address and all photos are **placeholders**. Replace the
      projectId: "your-project"
      appId: "1:...:web:..."
      database: ""        # Firestore database ID; "" = (default)
-     collection: "wishes"
    ```
    If you created a **named** database (for example `erisa-ayadiyulianto-my-id`), put its ID in `database`. Publish the rules on that same database.
+   The collection names are set separately, under `wishes:`, `guests:` and `album:`, and must match the rules.
    These web keys are meant to be public. The security rules are what protect the data: anyone can read wishes and add new ones with a name of up to 50 characters and a message of up to 500, and only admins can delete them (see [Admin](#admin-admin)).
 5. To delete inappropriate wishes, use the [admin page](#admin-admin) or the Firebase Console (Firestore → `wishes`).
 
@@ -92,9 +100,9 @@ The camera needs HTTPS, which GitHub Pages provides, or `localhost`. If a phone 
 
 ## Admin (`/admin/`)
 
-A private page for moderating. Log in with email and password to see **every** wish and album photo, search by name, open full-size photos, and delete one at a time or several at once. It isn't linked from the site and asks search engines not to index it.
+A private page for moderating and for the [guest list](#guest-list-tab-tamu). Log in with email and password to see **every** wish and album photo, search by name, open full-size photos, and delete one at a time or several at once. It isn't linked from the site and asks search engines not to index it.
 
-Being logged in is not enough to delete: the rules only allow it for the admin UIDs written in them.
+Being logged in is not enough to delete or to open the guest list: the rules only allow it for the admin UIDs written in them.
 
 1. **Authentication → Sign-in method → Email/Password → Enable**. Leave "Email link" off.
 2. **Authentication → Users → Add user**: your email and a strong password.
@@ -103,6 +111,21 @@ Being logged in is not enough to delete: the rules only allow it for the admin U
 5. Publish both rules again (Firestore → Rules on the `erisa-ayadiyulianto-my-id` database, and Storage → Rules), then reload `/admin/`.
 
 Until step 5, deleting shows "Akun ini belum terdaftar sebagai admin". A photo is deleted files first (full size and thumbnail), then its entry, so nothing is left behind in Storage.
+
+### Guest list (tab Tamu)
+
+Needs the `guests` block of [`firestore.rules`](firestore.rules) published, with your admin UID filled in (steps 4 and 5 above).
+
+- **Unduh template**: an Excel file with an empty sheet **Tamu** to fill in and a sheet **Contoh** with examples. Contoh is never imported.
+- **Unggah Excel**: accepts `.xlsx`, `.xls` and `.csv`. Other layouts work too, as long as a header row names the columns (Nama, and HP / WA / Telepon / Nomor). You see how many guests are new, updated or skipped, and why, before anything is saved. Uploading the same file again is safe: guests are matched by number and keep their "sent" mark.
+- **Tambah**: one guest at a time. Entering a number that's already listed changes the name.
+- **Kirim WA**: opens the guest's WhatsApp chat with the message and link filled in; you still press send. The guest is then marked "WA dikirim". WhatsApp doesn't report whether the message was sent, so use **batalkan tanda** if you didn't send it. **Belum dikirim** shows who is left.
+
+Numbers are stored as `62…`. `0812…`, `+62 812-…`, `62812…` and `812…` are the same number. Foreign numbers need a `+` or their country code.
+
+**Privacy**: only admins can see the whole list. Anyone who knows an invited number can look up the name stored for it, because that's how the link works, and a forwarded link shows that guest's number. Never commit a guest file to this repo, since the repo is public.
+
+The template is [`assets/files/template-tamu.xlsx`](assets/files/template-tamu.xlsx). Files are read in the browser with [SheetJS](https://sheetjs.com) 0.20.3 (Apache 2.0), kept in `assets/js/lib/`.
 
 ## Music
 

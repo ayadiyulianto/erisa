@@ -134,6 +134,7 @@ a { color: $blue; }
   small { display: block; margin-top: 6px; font-size: 11px; color: $muted; font-style: italic; }
 }
 .guest-name { font-size: 24px !important; font-weight: 600; color: $navy !important; margin-top: 4px !important; word-break: break-word; }
+.guest-name.is-loading { opacity: 0; }
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
 
 // ===== Layout =====
@@ -516,6 +517,32 @@ a { color: $blue; }
 .admin-card__open { font-family: $sans; font-size: 12px; color: $blue; display: inline-flex; align-items: center; gap: 4px;
   .icon { width: 16px; height: 16px; }
 }
+
+// Guest list (tab Tamu)
+.btn--wa { background: #128c4a; color: #fff; }
+.guest-tools { display: grid; gap: 12px; margin-top: 14px; }
+.guest-tools__btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.guest-tools .chips { padding-top: 0; }
+.guest-import { text-align: left; padding: 18px 20px; display: grid; gap: 10px;
+  p { margin: 0; }
+  details { font-size: 15px; color: $muted; }
+  summary { cursor: pointer; color: $blue; }
+  ul { margin: 8px 0 0; padding-left: 18px; max-height: 220px; overflow-y: auto; }
+  li { overflow-wrap: anywhere; }
+}
+.guest-import__file { color: $muted; font-size: 15px; overflow-wrap: anywhere; }
+.guest-import__sum { font-family: $sans; font-size: 14px; font-weight: 600; color: $navy; }
+.guest-add { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px;
+  input {
+    font: inherit; font-size: 16px; color: $ink; width: 100%; min-width: 0; padding: 10px 14px;
+    border: 1px solid $peri; border-radius: 12px; background: #fff; outline: none;
+    &:focus { border-color: $blue; box-shadow: 0 0 0 3px rgba($blue, .18); }
+  }
+  @media (max-width: 520px) { grid-template-columns: 1fr; .btn { justify-self: start; } }
+}
+.guest-phone { font-family: $sans; font-size: 12px; color: $muted; }
+.guest-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 8px; font-size: 15px; }
+.guest-sent { margin: 6px 0 0; font-size: 14px; color: $muted; }
 
 // ===== Album CTA (invitation) =====
 .album-cta .card { padding: 30px 22px; }

@@ -1,7 +1,7 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Admins (the /admin/ page) may delete wishes and photos. Paste each admin's UID here
+    // Admins (the /admin/ page) may delete wishes and photos and manage the guest list. Paste each admin's UID here
     // and in storage.rules: /admin/ shows it after login. See README › Admin.
     function isAdmin() {
       return request.auth != null && request.auth.uid in ['GANTI_DENGAN_UID_ADMIN'];
@@ -56,6 +56,25 @@ service cloud.firestore {
 
       // Nobody can edit; only admins can delete (from /admin/ or the Firebase Console).
       allow update: if false;
+      allow delete: if isAdmin();
+    }
+
+    // Invited guests: guests/<phone number>, e.g. guests/6281234567890.
+    match /guests/{phone} {
+      // An invitation link (?to=<phone>) may look up its own guest's name...
+      allow get: if true;
+      // ...but only admins can see the whole list, so the numbers can't be downloaded.
+      allow list: if isAdmin();
+
+      allow create, update: if isAdmin()
+        && phone.matches('[1-9][0-9]{7,14}')
+        && request.resource.data.keys().hasOnly(['name', 'createdAt', 'sentAt'])
+        && request.resource.data.keys().hasAll(['name', 'createdAt'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 80
+        && request.resource.data.createdAt is timestamp
+        && (!('sentAt' in request.resource.data) || request.resource.data.sentAt is timestamp);
       allow delete: if isAdmin();
     }
 

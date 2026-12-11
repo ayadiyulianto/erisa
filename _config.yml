@@ -6,7 +6,7 @@ lang: id
 baseurl: ""
 url: "https://erisa.ayadiyulianto.my.id"
 
-# Firebase Firestore config for "Kartu Ucapan" (wishes).
+# Firebase project, shared by the wishes, guest list, album and admin page.
 # Firebase Console > Project settings > Your apps > Web app > SDK setup and configuration.
 # These web keys are public by design; data is protected by firestore.rules.
 firebase:
@@ -18,7 +18,10 @@ firebase:
   appId: "1:1058484332600:web:cd90554d01b573d23b1ecd"
   # Firestore database ID — leave "" for the (default) database.
   database: "erisa-ayadiyulianto-my-id"
-  collection: "wishes"
+
+# "Kartu Ucapan" — wishes from guests.
+wishes:
+  collection: "wishes" # Firestore collection; must match firestore.rules
 
 # "Album Tamu" — guests take photos with a filter + frame and share them (/album/).
 # Needs Firebase Storage (Blaze plan) and Anonymous Auth; see README.
@@ -29,6 +32,10 @@ album:
   caption_sub: "05 · 02 · 2027" # small text under it
   open: "2026-12-05T06:00:00+07:00" # camera opens (WIB); the gallery is always visible
   close: "2027-02-06T23:59:59+07:00" # camera closes (blank = no limit)
+
+# Invited guests, managed on /admin/ and used by the ?to=<phone number> links.
+guests:
+  collection: "guests" # Firestore collection; must match firestore.rules
 
 music:
   file: "/assets/audio/gymnopedie-no-1.mp3"
