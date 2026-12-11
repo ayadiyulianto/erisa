@@ -1,0 +1,1 @@
+<g transform="translate({{ include.x }} {{ include.y }}) rotate({{ include.r | default: 0 }}) scale({{ include.s | default: 1 }}) translate(-60 -42)"><use href="#wing" width="60" height="84"/><use href="#wing" width="60" height="84" transform="translate(120 0) scale(-1 1)"/><rect x="58.5" y="24" width="3" height="44" rx="1.5" fill="#0b3d91"/></g>

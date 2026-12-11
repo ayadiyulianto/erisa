@@ -1,0 +1,27 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Album Tamu photos: album/<uid>/<id>.jpg (full size) and album/<uid>/<id>_t.jpg (thumbnail).
+    match /album/{uid}/{file} {
+      // Anyone with the link can view (the gallery and slideshow are public).
+      allow read: if true;
+
+      // A signed-in (anonymous) guest can add new JPEGs under their own folder only.
+      allow create: if request.auth != null
+        && request.auth.uid == uid
+        && resource == null   // never replace an existing photo
+        && file.matches('[A-Za-z0-9-]{1,40}(_t)?[.]jpg')
+        && request.resource.contentType == 'image/jpeg'
+        && request.resource.size > 0
+        && request.resource.size < 3 * 1024 * 1024;
+
+      // No overwrites or deletes from the site (moderate in the Firebase Console).
+      allow update, delete: if false;
+    }
+
+    // Everything else is closed.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

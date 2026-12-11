@@ -1,0 +1,26 @@
+---
+layout: album
+permalink: /album/tayang/
+title: Tayangan Album
+body_class: tayang-page
+script: /assets/js/tayang.js
+---
+{%- assign w = site.data.wedding -%}
+<main class="tayang" id="tayang">
+  <div class="tayang__slide" aria-hidden="true"><div class="tayang__bg"></div><img alt=""></div>
+  <div class="tayang__slide" aria-hidden="true"><div class="tayang__bg"></div><img alt=""></div>
+
+  <div class="tayang__empty" id="tayang-empty">
+    <p class="eyebrow">Album Tamu</p>
+    <p class="script">{{ w.groom.nickname }} &amp; {{ w.bride.nickname }}</p>
+    <p id="tayang-msg">Menunggu foto pertama…</p>
+  </div>
+
+  <p class="tayang__cap" id="tayang-cap" aria-live="polite"></p>
+
+  <aside class="tayang__qr">
+    <img src="{{ '/assets/img/qr-album.svg' | relative_url }}" alt="QR code Album Tamu" width="132" height="132">
+    <p><strong>Bagikan fotomu</strong>Scan &amp; ambil foto<br>dengan bingkai {{ w.short_names }}</p>
+  </aside>
+  <button class="tayang__fs" id="tayang-fs" type="button">Layar penuh</button>
+</main>

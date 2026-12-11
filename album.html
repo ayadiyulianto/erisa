@@ -1,0 +1,82 @@
+---
+layout: album
+permalink: /album/
+title: Album Tamu
+description: "Abadikan momen di hari bahagia Adi & Erisa — ambil foto dengan bingkai khusus dan bagikan ke album bersama."
+body_class: album-page
+script: /assets/js/album.js
+---
+{%- assign w = site.data.wedding -%}
+<main class="album" id="album">
+  {% include corners.html pos="tl tr" %}
+  <header class="album__head">
+    <p class="eyebrow">Album Tamu</p>
+    <h1 class="script album__title">{{ w.groom.nickname }} <span>&amp;</span> {{ w.bride.nickname }}</h1>
+    <p class="album__date">{{ w.event.day }}, {{ w.event.date_text }}</p>
+    {% include divider.html %}
+  </header>
+
+  <!-- Step 1: who are you -->
+  <form class="card album-name" id="name-step" hidden>
+    <label for="guest-name-input">Nama Anda</label>
+    <input id="guest-name-input" type="text" maxlength="50" required autocomplete="name" placeholder="Tulis nama Anda">
+    <small>Nama ditampilkan bersama foto yang Anda bagikan.</small>
+    <button class="btn btn--primary" type="submit"><svg class="icon"><use href="#i-camera"/></svg> Mulai Ambil Foto</button>
+  </form>
+
+  <!-- Step 2: camera / review -->
+  <section class="studio" id="studio" hidden aria-label="Kamera">
+    <p class="studio__who">Halo, <strong id="who-name"></strong> · <button type="button" class="link-btn" id="change-name">ganti nama</button></p>
+
+    <div class="cam" id="cam">
+      <canvas class="cam__view" id="view" width="360" height="480" aria-label="Pratinjau foto"></canvas>
+      <video id="video" playsinline muted autoplay hidden></video>
+      <p class="cam__msg" id="cam-msg">Menyalakan kamera…</p>
+      <div class="cam__progress" id="progress" hidden><span id="progress-bar"></span></div>
+    </div>
+
+    <div class="chips" role="group" aria-label="Filter" id="filters"></div>
+    <div class="chips chips--frames" role="group" aria-label="Bingkai" id="frames"></div>
+
+    <div class="controls" id="live-controls">
+      <label class="ctrl" title="Pilih dari galeri">
+        <input type="file" accept="image/*" id="pick-file" hidden>
+        <svg class="icon"><use href="#i-image"/></svg><span>Galeri</span>
+      </label>
+      <button class="shutter" type="button" id="shutter" aria-label="Ambil foto"></button>
+      <button class="ctrl" type="button" id="flip" aria-label="Ganti kamera"><svg class="icon"><use href="#i-flip"/></svg><span>Balik</span></button>
+    </div>
+    <label class="btn btn--ghost cam-fallback" id="native-cam" hidden>
+      <input type="file" accept="image/*" capture="environment" id="pick-camera" hidden>
+      <svg class="icon"><use href="#i-camera"/></svg> Buka Kamera HP
+    </label>
+
+    <div class="controls controls--review" id="review-controls" hidden>
+      <button class="btn btn--ghost" type="button" id="retake">Ulangi</button>
+      <button class="btn btn--primary" type="button" id="send"><svg class="icon"><use href="#i-send"/></svg> Kirim ke Album</button>
+    </div>
+    <p class="studio__status" id="status" role="status"></p>
+  </section>
+
+  <!-- Shared gallery -->
+  <section class="album-gallery" aria-labelledby="gallery-title">
+    <h2 class="script album-gallery__title" id="gallery-title">Momen Bersama</h2>
+    <p class="album-gallery__total" id="photo-total"></p>
+    <ul class="album-grid" id="album-grid" aria-live="polite"></ul>
+  </section>
+
+  <footer class="footer">
+    <p><a href="{{ '/' | relative_url }}">← Kembali ke undangan</a> · <a href="{{ '/album/tayang/' | relative_url }}">Mode tayang</a></p>
+  </footer>
+</main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto" hidden>
+  <button class="lightbox__btn lightbox__close" type="button" data-lb="close" aria-label="Tutup">×</button>
+  <button class="lightbox__btn lightbox__prev" type="button" data-lb="prev" aria-label="Sebelumnya">‹</button>
+  <figure class="lightbox__fig">
+    <img class="lightbox__img" id="lightbox-img" alt="">
+    <figcaption id="lightbox-cap"></figcaption>
+    <a class="btn btn--sm btn--ghost" id="lightbox-open" target="_blank" rel="noopener"><svg class="icon"><use href="#i-download"/></svg> Ukuran penuh</a>
+  </figure>
+  <button class="lightbox__btn lightbox__next" type="button" data-lb="next" aria-label="Berikutnya">›</button>
+</div>

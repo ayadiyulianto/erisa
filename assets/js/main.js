@@ -26,6 +26,8 @@
     $("#guest-name").textContent = guest; // textContent => never parsed as HTML
     var nameInput = $("#wish-name");
     if (nameInput) nameInput.value = guest.slice(0, 50);
+    var albumLink = $("#album-link");
+    if (albumLink) albumLink.href += "?to=" + encodeURIComponent(guest.slice(0, 50));
   }
 
   // ---------- Music ----------

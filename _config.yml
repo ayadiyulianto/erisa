@@ -1,5 +1,5 @@
 title: "The Wedding of Adi & Erisa"
-description: "Undangan Akad Nikah Adi Yulianto & Erisa Santika — Minggu, 7 Februari 2027, Masjid Istiqlal Jakarta."
+description: "Undangan Akad Nikah Adi Yulianto & Erisa Santika — Jumat, 5 Februari 2027, Masjid Istiqlal Jakarta."
 lang: id
 # Served from the custom subdomain https://erisa.ayadiyulianto.my.id/
 # (For a plain project site like https://<username>.github.io/erisa/, set baseurl to "/erisa".)
@@ -13,12 +13,20 @@ firebase:
   apiKey: "AIzaSyDrur75_Rqx9AD0NfrTfcjKTTjo9mjQa2E"
   authDomain: "rafflesia-cipta-aplika.firebaseapp.com"
   projectId: "rafflesia-cipta-aplika"
-  storageBucket: "rafflesia-cipta-aplika.firebasestorage.app"
+  storageBucket: "erisa-ayadiyulianto-my-id"
   messagingSenderId: "1058484332600"
   appId: "1:1058484332600:web:cd90554d01b573d23b1ecd"
   # Firestore database ID — leave "" for the (default) database.
   database: "erisa-ayadiyulianto-my-id"
   collection: "wishes"
+
+# "Album Tamu" — guests take photos with a filter + frame and share them (/album/).
+# Needs Firebase Storage (Blaze plan) and Anonymous Auth; see README.
+album:
+  collection: "album" # Firestore collection; must match firestore.rules
+  max_per_guest: 10 # soft limit per phone (counted in the browser)
+  caption: "Adi & Erisa" # script text printed on the frames
+  caption_sub: "05 · 02 · 2027" # small text under it
 
 music:
   file: "/assets/audio/gymnopedie-no-1.mp3"
@@ -34,5 +42,6 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - firestore.rules
+  - storage.rules
   - vendor
   - .bundle

@@ -1,0 +1,11 @@
+{%- assign w = include.w -%}{%- assign h = include.h -%}
+{%- assign iw = w | minus: 120 -%}{%- assign ih = h | minus: 380 -%}
+<svg xmlns="http://www.w3.org/2000/svg" width="{{ w }}" height="{{ h }}" viewBox="0 0 {{ w }} {{ h }}">
+{% include svg/defs.svg %}
+  <path fill="#fdfcf7" fill-rule="evenodd" d="M0 0H{{ w }}V{{ h }}H0Z M60 60V{{ ih | plus: 60 }}H{{ iw | plus: 60 }}V60Z"/>
+  <rect x="60" y="60" width="{{ iw }}" height="{{ ih }}" fill="none" stroke="#7fb3ff" stroke-opacity=".6" stroke-width="3"/>
+  <use href="#corner" x="-40" y="-40" width="460" height="460"/>
+  <g transform="translate({{ w }} {{ h | minus: 320 }}) scale(-1 -1)"><use href="#corner" x="-40" y="-40" width="380" height="380"/></g>
+  {% assign bx = w | minus: 190 %}{% include frames/bfly.svg x=bx y=150 r=22 s=1.1 %}
+  {% assign by = h | minus: 165 %}{% include frames/bfly.svg x=170 y=by r=-14 s=0.75 %}
+</svg>

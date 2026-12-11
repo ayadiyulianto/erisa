@@ -1,0 +1,136 @@
+  <defs>
+    <radialGradient id="g-petal" cx="50%" cy="85%" r="85%">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".45" stop-color="#8fc0ff"/>
+      <stop offset="1" stop-color="#1e6fe0"/>
+    </radialGradient>
+    <radialGradient id="g-petal-soft" cx="50%" cy="85%" r="85%">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".55" stop-color="#cfe4ff"/>
+      <stop offset="1" stop-color="#5a9cff"/>
+    </radialGradient>
+    <radialGradient id="g-petal-deep" cx="50%" cy="85%" r="85%">
+      <stop offset="0" stop-color="#d6e8ff"/>
+      <stop offset=".5" stop-color="#2f7df0"/>
+      <stop offset="1" stop-color="#0b3d91"/>
+    </radialGradient>
+    <linearGradient id="g-leaf" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4f8fc4"/>
+      <stop offset="1" stop-color="#a9d2f0"/>
+    </linearGradient>
+    <linearGradient id="g-wing" x1="1" y1=".5" x2="0" y2="0">
+      <stop offset="0" stop-color="#0b3d91"/>
+      <stop offset=".35" stop-color="#1e6fe0"/>
+      <stop offset="1" stop-color="#a9d0ff"/>
+    </linearGradient>
+    <linearGradient id="g-wing-low" x1="1" y1="0" x2=".2" y2="1">
+      <stop offset="0" stop-color="#0d47a8"/>
+      <stop offset=".5" stop-color="#3d8bff"/>
+      <stop offset="1" stop-color="#d6e8ff"/>
+    </linearGradient>
+  </defs>
+
+  <!-- five-petal flower -->
+  <symbol id="flower" viewBox="-50 -50 100 100" overflow="visible">
+    <g fill="url(#g-petal)" stroke="#1e5bbf" stroke-opacity=".25" stroke-width=".6">
+      <path id="petal" d="M0 -4 C -16 -14 -18 -38 0 -46 C 18 -38 16 -14 0 -4Z"/>
+      <use href="#petal" transform="rotate(72)"/>
+      <use href="#petal" transform="rotate(144)"/>
+      <use href="#petal" transform="rotate(216)"/>
+      <use href="#petal" transform="rotate(288)"/>
+    </g>
+    <g fill="url(#g-petal-soft)" opacity=".9" transform="rotate(36) scale(.55)">
+      <use href="#petal"/>
+      <use href="#petal" transform="rotate(72)"/>
+      <use href="#petal" transform="rotate(144)"/>
+      <use href="#petal" transform="rotate(216)"/>
+      <use href="#petal" transform="rotate(288)"/>
+    </g>
+    <circle r="6" fill="#f7f1d9"/>
+    <g fill="#c9b477">
+      <circle cx="0" cy="-3" r="1.3"/><circle cx="3" cy="1" r="1.3"/><circle cx="-3" cy="1" r="1.3"/><circle cx="0" cy="3.4" r="1.1"/>
+    </g>
+  </symbol>
+
+  <!-- deep blue flower variant -->
+  <symbol id="flower-deep" viewBox="-50 -50 100 100" overflow="visible">
+    <g fill="url(#g-petal-deep)" stroke="#0b3d91" stroke-opacity=".25" stroke-width=".6">
+      <path id="petal-r" d="M0 -4 C -20 -12 -22 -36 0 -44 C 22 -36 20 -12 0 -4Z"/>
+      <use href="#petal-r" transform="rotate(60)"/>
+      <use href="#petal-r" transform="rotate(120)"/>
+      <use href="#petal-r" transform="rotate(180)"/>
+      <use href="#petal-r" transform="rotate(240)"/>
+      <use href="#petal-r" transform="rotate(300)"/>
+    </g>
+    <circle r="7" fill="#eef5ff"/>
+    <circle r="3.2" fill="#7fb3ff"/>
+  </symbol>
+
+  <!-- bluebell bud (hanging bell) -->
+  <symbol id="bell" viewBox="0 0 40 60">
+    <path d="M20 0 C 20 8 20 12 20 16" stroke="#4f8fc4" stroke-width="1.6" fill="none"/>
+    <path d="M8 46 C 6 30 10 16 20 16 C 30 16 34 30 32 46 C 30 44 28 48 26 46 C 24 49 22 45 20 48 C 18 45 16 49 14 46 C 12 48 10 44 8 46Z" fill="url(#g-petal)" stroke="#1e5bbf" stroke-opacity=".3" stroke-width=".6"/>
+    <path d="M14 22 C 13 30 13 38 14 44" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+  </symbol>
+
+  <!-- leaf -->
+  <symbol id="leaf" viewBox="0 -14 70 28">
+    <path d="M0 0 C 18 -16 48 -14 70 0 C 48 14 18 16 0 0Z" fill="url(#g-leaf)"/>
+    <path d="M2 0 C 24 -2 46 -1 66 0" stroke="#ffffff" stroke-opacity=".6" stroke-width="1" fill="none"/>
+  </symbol>
+
+  <!-- corner floral cluster (top-left orientation) -->
+  <symbol id="corner" viewBox="0 0 300 300" overflow="visible">
+    <path d="M0 40 C 60 50 110 90 150 150" stroke="#4f8fc4" stroke-width="2" fill="none" opacity=".7"/>
+    <path d="M40 0 C 60 60 70 110 60 190" stroke="#4f8fc4" stroke-width="2" fill="none" opacity=".7"/>
+    <use href="#leaf" x="90" y="70" width="80" height="32" transform="rotate(30 130 86)"/>
+    <use href="#leaf" x="20" y="140" width="80" height="32" transform="rotate(80 60 156)"/>
+    <use href="#leaf" x="130" y="18" width="70" height="28" transform="rotate(-8 165 32)"/>
+    <use href="#leaf" x="0" y="80" width="64" height="26" transform="rotate(150 32 93)"/>
+    <use href="#bell" x="138" y="130" width="34" height="52" transform="rotate(-20 155 156)"/>
+    <use href="#bell" x="44" y="186" width="30" height="46" transform="rotate(10 59 209)"/>
+    <use href="#bell" x="196" y="40" width="28" height="42" transform="rotate(-50 210 61)"/>
+    <use href="#flower-deep" x="-30" y="-30" width="130" height="130"/>
+    <use href="#flower" x="60" y="10" width="96" height="96"/>
+    <use href="#flower" x="8" y="74" width="84" height="84"/>
+    <use href="#flower-deep" x="96" y="84" width="60" height="60"/>
+    <use href="#flower" x="150" y="-6" width="56" height="56"/>
+  </symbol>
+
+  <!-- small floral divider -->
+  <symbol id="divider" viewBox="0 0 240 40" overflow="visible">
+    <path d="M10 20 C 60 12 80 28 100 20" stroke="#7fb3ff" stroke-width="1.4" fill="none"/>
+    <path d="M230 20 C 180 12 160 28 140 20" stroke="#7fb3ff" stroke-width="1.4" fill="none"/>
+    <use href="#leaf" x="70" y="12" width="34" height="14" transform="rotate(-20 87 19)"/>
+    <use href="#leaf" x="136" y="12" width="34" height="14" transform="rotate(200 153 19)"/>
+    <use href="#flower" x="100" y="0" width="40" height="40"/>
+    <circle cx="10" cy="20" r="2" fill="#7fb3ff"/><circle cx="230" cy="20" r="2" fill="#7fb3ff"/>
+  </symbol>
+
+  <!-- single butterfly wing (left side; body sits at x=60) -->
+  <symbol id="wing" viewBox="0 0 60 84">
+    <path d="M60 38 C 44 2 6 -6 3 18 C 1 34 26 44 60 41Z" fill="url(#g-wing)"/>
+    <path d="M60 43 C 38 44 12 56 20 74 C 28 88 52 70 60 47Z" fill="url(#g-wing-low)"/>
+    <g fill="#ffffff" opacity=".75">
+      <circle cx="14" cy="16" r="3"/><circle cx="22" cy="10" r="1.8"/><circle cx="27" cy="66" r="2.4"/>
+    </g>
+    <path d="M58 39 C 40 26 22 18 8 16" stroke="#0b3d91" stroke-opacity=".35" stroke-width=".7" fill="none"/>
+  </symbol>
+
+  <!-- icons -->
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-couple" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="9" cy="10" r="1.8" fill="currentColor"/><path d="m4 18 5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M2.5 9h19v-2.5h-19zM12 6.5V20M12 6.5C10 2.5 6 3.5 7.5 6.5M12 6.5c2-4 6-3 4.5 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 9.5h8M8 12.5h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m3.5 7 8.5 6.5L20.5 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5.5l11-2V16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="17.5" cy="16" r="2.5" fill="currentColor"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l1.6-2.4h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+  <symbol id="i-flip" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.9M4 13a8 8 0 0 0 14.3 4.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M5 3v3.5h3.5M19 21v-3.5h-3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12 20 4l-4 16-4-6.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m12 13.5 8-9.5" stroke="currentColor" stroke-width="1.7"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="3.6" height="14" rx="1" fill="currentColor"/><rect x="13.9" y="5" width="3.6" height="14" rx="1" fill="currentColor"/></symbol>

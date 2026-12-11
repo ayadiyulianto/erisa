@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'id' }}">
+<head>
+{% include head.html %}
+</head>
+<body class="{{ page.body_class }}">
+  {% include svg/sprite.svg %}
+  {{ content }}
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script id="wedding-config" type="application/json">
+    {
+      "defaultGuest": {{ site.data.wedding.default_guest | jsonify }},
+      "firebase": {{ site.firebase | jsonify }},
+      "album": {{ site.album | jsonify }},
+      "frameBase": {{ '/assets/img/frames/' | relative_url | jsonify }}
+    }
+  </script>
+  <script type="module" src="{{ page.script | relative_url }}"></script>
+</body>
+</html>

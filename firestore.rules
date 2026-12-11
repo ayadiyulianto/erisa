@@ -20,6 +20,37 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
+    // Album Tamu: one document per shared photo. The files live in Firebase Storage
+    // (see storage.rules); guests sign in anonymously, so each photo is tied to a uid.
+    match /album/{photoId} {
+      allow read: if true;
+
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['name', 'uid', 'path', 'url', 'thumb', 'w', 'h', 'filter', 'frame', 'createdAt'])
+        && request.resource.data.keys().hasAll(['name', 'uid', 'path', 'url', 'thumb', 'w', 'h', 'filter', 'frame', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 50
+        && request.resource.data.path is string
+        && request.resource.data.path.matches('album/' + request.auth.uid + '/[A-Za-z0-9-]{1,40}[.]jpg')
+        // Both links must point at this guest's own folder in Firebase Storage.
+        && request.resource.data.url is string
+        && request.resource.data.url.size() < 600
+        && request.resource.data.url.matches('https://firebasestorage[.]googleapis[.]com/v0/b/[^/]+/o/album%2F' + request.auth.uid + '%2F[^/]+')
+        && request.resource.data.thumb is string
+        && request.resource.data.thumb.size() < 600
+        && request.resource.data.thumb.matches('https://firebasestorage[.]googleapis[.]com/v0/b/[^/]+/o/album%2F' + request.auth.uid + '%2F[^/]+')
+        && request.resource.data.w is int && request.resource.data.w > 0 && request.resource.data.w <= 4000
+        && request.resource.data.h is int && request.resource.data.h > 0 && request.resource.data.h <= 4000
+        && request.resource.data.filter is string && request.resource.data.filter.size() <= 20
+        && request.resource.data.frame is string && request.resource.data.frame.size() <= 20
+        && request.resource.data.createdAt == request.time;
+
+      // Nobody can edit or delete from the client (moderate in the Firebase Console).
+      allow update, delete: if false;
+    }
+
     // Everything else is closed.
     match /{document=**} {
       allow read, write: if false;

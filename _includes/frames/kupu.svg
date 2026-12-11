@@ -1,0 +1,19 @@
+{%- assign w = include.w -%}{%- assign h = include.h -%}
+<svg xmlns="http://www.w3.org/2000/svg" width="{{ w }}" height="{{ h }}" viewBox="0 0 {{ w }} {{ h }}">
+{% include svg/defs.svg %}
+  <defs>
+    <linearGradient id="shade-b" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b3d91" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0b2a66" stop-opacity=".72"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="{{ h | minus: 460 }}" width="{{ w }}" height="460" fill="url(#shade-b)"/>
+  <rect x="40" y="40" width="{{ w | minus: 80 }}" height="{{ h | minus: 80 }}" rx="10" fill="none" stroke="#ffffff" stroke-width="7"/>
+  <rect x="62" y="62" width="{{ w | minus: 124 }}" height="{{ h | minus: 124 }}" rx="6" fill="none" stroke="#d6e8ff" stroke-opacity=".9" stroke-width="2.5"/>
+  {% assign bx = w | minus: 200 %}{% include frames/bfly.svg x=bx y=190 r=24 s=1.6 %}
+  {% assign bx = w | minus: 360 %}{% include frames/bfly.svg x=bx y=330 r=-10 s=0.9 %}
+  {% assign by = h | divided_by: 2 | plus: 120 %}{% include frames/bfly.svg x=120 y=by r=-28 s=1.1 %}
+  <use href="#flower" x="0" y="0" width="160" height="160"/>
+  <use href="#flower-deep" x="{{ w | minus: 160 }}" y="{{ h | minus: 160 }}" width="160" height="160"/>
+  <use href="#divider" x="{{ w | divided_by: 2 | minus: 210 }}" y="{{ h | minus: 330 }}" width="420" height="70"/>
+</svg>

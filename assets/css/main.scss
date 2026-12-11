@@ -307,6 +307,145 @@ a { color: $blue; }
   &.show { opacity: 1; transform: translate(-50%, 0); }
 }
 
+// ===== Album Tamu (/album/) =====
+.album-page { min-height: 100vh; }
+.album {
+  position: relative; max-width: 480px; margin: 0 auto; min-height: 100vh; overflow: hidden;
+  padding: 70px 18px calc(40px + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, $bg, #fff 40%, $bg);
+  box-shadow: 0 0 60px rgba($navy, .15); text-align: center;
+  > *:not(.corner) { position: relative; z-index: 1; }
+}
+.album__title { font-size: 56px; margin: 0; span { color: $blue; font-size: .7em; } }
+.album__date { font-family: $sans; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: $muted; margin: .3em 0 0; }
+.album__head { margin-bottom: 18px; }
+
+.album-name { text-align: left; display: grid; gap: 8px; animation: rise .5s ease;
+  label { font-family: $sans; font-size: 12px; font-weight: 600; letter-spacing: .1em; color: $navy; text-transform: uppercase; }
+  input {
+    font: inherit; font-size: 17px; color: $ink; width: 100%; padding: 12px 14px;
+    border: 1px solid $peri; border-radius: 12px; background: #fff; outline: none;
+    &:focus { border-color: $blue; box-shadow: 0 0 0 3px rgba($blue, .18); }
+  }
+  small { color: $muted; font-size: 14px; }
+  .btn { margin-top: 8px; }
+}
+
+.studio { animation: rise .5s ease; }
+.studio__who { margin: 0 0 10px; font-size: 16px; color: $muted; strong { color: $navy; } }
+.link-btn { font: inherit; color: $blue; background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+
+.cam {
+  position: relative; border-radius: 20px; overflow: hidden; background: $navy;
+  border: 4px solid #fff; box-shadow: $shadow; line-height: 0;
+}
+.cam__view {
+  width: 100%; height: auto; aspect-ratio: 3 / 4; display: block; background: linear-gradient(160deg, #1b4ea8, $navy);
+  &.is-landscape { aspect-ratio: 4 / 3; }
+  &.flash { animation: flash .35s ease; }
+}
+@keyframes flash { from { filter: brightness(2.2); } }
+.cam__msg {
+  position: absolute; inset: 0; margin: 0; padding: 24px; display: grid; place-items: center;
+  color: #fff; font-family: $sans; font-size: 14px; line-height: 1.5;
+}
+.cam__progress { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: rgba(#fff, .35);
+  span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, $peri, #fff); transition: width .2s; }
+}
+
+.chips {
+  display: flex; gap: 8px; overflow-x: auto; padding: 12px 2px 2px; scrollbar-width: none;
+  -webkit-overflow-scrolling: touch; &::-webkit-scrollbar { display: none; }
+}
+.chips--frames { padding-top: 8px; }
+.chip {
+  flex: none; font-family: $sans; font-size: 12px; font-weight: 500; color: $navy; cursor: pointer;
+  padding: .55em 1.1em; border-radius: 999px; border: 1px solid $peri; background: rgba(#fff, .85);
+  transition: background .2s, color .2s;
+  &[aria-pressed="true"] { background: linear-gradient(135deg, $blue, $navy); color: #fff; border-color: transparent; }
+}
+.chips--frames .chip { border-style: dashed; &[aria-pressed="true"] { border-style: solid; } }
+
+.controls { display: flex; align-items: center; justify-content: space-around; margin: 16px 0 6px; }
+.controls--review { justify-content: center; gap: 12px; }
+.ctrl {
+  display: flex; flex-direction: column; align-items: center; gap: 2px; width: 70px; cursor: pointer;
+  background: none; border: 0; color: $navy; font-family: $sans; font-size: 11px;
+  .icon { width: 26px; height: 26px; }
+}
+.shutter {
+  width: 76px; height: 76px; border-radius: 50%; cursor: pointer; border: 5px solid #fff;
+  background: radial-gradient(circle, #fff 52%, $blue 54%, $navy 100%);
+  box-shadow: 0 8px 22px rgba($navy, .35), 0 0 0 2px $peri;
+  transition: transform .12s;
+  &:active { transform: scale(.92); }
+  &:disabled { opacity: .45; cursor: not-allowed; }
+}
+.cam-fallback { margin: 4px auto 0; }
+.studio__status { margin: 8px 0 0; min-height: 1.4em; font-size: 15px; color: $blue; &.error { color: #b04a5a; } }
+
+.album-gallery { margin-top: 36px; }
+.album-gallery__title { font-size: 40px; margin: 0; }
+.album-gallery__total { font-family: $sans; font-size: 12px; letter-spacing: .1em; color: $muted; margin: 4px 0 14px; text-transform: uppercase; }
+.album-grid {
+  list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+  .empty { grid-column: 1 / -1; color: $muted; font-style: italic; padding: 20px 0; }
+}
+.album-grid__item {
+  position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; padding: 0; border: 0; cursor: zoom-in;
+  border-radius: 10px; overflow: hidden; background: $mist; box-shadow: 0 4px 12px rgba($navy, .12); animation: rise .4s ease;
+  img { width: 100%; height: 100%; object-fit: cover; }
+  span {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 6px 4px; text-align: left;
+    font-family: $sans; font-size: 10px; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    background: linear-gradient(transparent, rgba(5, 20, 50, .6));
+  }
+}
+.lightbox__fig { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px;
+  figcaption { color: #fff; font-family: $sans; font-size: 13px; }
+  .lightbox__img { max-height: 76vh; }
+}
+.album .footer { margin-top: 40px; }
+
+// ===== Slideshow (/album/tayang/) =====
+.tayang-page { margin: 0; overflow: hidden; background: #061a3d; &.idle { cursor: none; } }
+.tayang { position: fixed; inset: 0; color: #fff; font-family: $sans; }
+.tayang__slide {
+  position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; transition: opacity 1.4s ease;
+  &.is-on { opacity: 1; }
+  img { position: relative; max-width: 92vw; max-height: 92vh; border-radius: 10px; box-shadow: 0 30px 80px rgba(0, 0, 0, .5); }
+}
+.tayang__bg { position: absolute; inset: -40px; background: center / cover no-repeat; filter: blur(36px) brightness(.55) saturate(1.2); }
+.tayang__empty {
+  position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: 6px;
+  background: radial-gradient(circle at 50% 40%, #1e4f9e, #061a3d 70%);
+  .eyebrow { color: $mist; }
+  .script { color: #fff; font-size: clamp(60px, 9vw, 120px); margin: 0; }
+  p { margin: 0; font-size: 18px; }
+}
+.tayang__cap {
+  position: absolute; left: 28px; bottom: 24px; margin: 0; padding: 10px 18px; border-radius: 999px;
+  background: rgba(5, 20, 50, .55); backdrop-filter: blur(6px); font-size: 18px;
+  &:empty { display: none; }
+  &.pop { animation: rise .6s ease; }
+}
+.tayang__qr {
+  position: absolute; right: 24px; bottom: 24px; display: flex; align-items: center; gap: 14px;
+  padding: 12px 16px 12px 12px; border-radius: 18px; background: rgba(#fff, .92); color: $navy;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .3);
+  img { width: 132px; height: 132px; border-radius: 8px; }
+  p { margin: 0; font-size: 14px; line-height: 1.4; }
+  strong { display: block; font-family: $script; font-weight: 400; font-size: 30px; line-height: 1.1; }
+}
+.tayang__fs {
+  position: absolute; top: 18px; right: 18px; font-family: $sans; font-size: 12px; color: #fff; cursor: pointer;
+  padding: .6em 1.2em; border-radius: 999px; border: 1px solid rgba(#fff, .4); background: rgba(#fff, .1);
+  .idle & { opacity: 0; }
+}
+
+// ===== Album CTA (invitation) =====
+.album-cta .card { padding: 30px 22px; }
+
 // ===== Reveal =====
 [data-reveal] { opacity: 0; transform: translateY(34px); transition: opacity .9s ease, transform .9s ease; }
 [data-reveal="zoom"] { transform: scale(.88); }

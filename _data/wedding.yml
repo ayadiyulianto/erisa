@@ -28,14 +28,14 @@ bride:
 
 event:
   title: "Akad Nikah"
-  day: "Minggu"
-  date_text: "7 Februari 2027"
-  date_num: "07"
+  day: "Jumat"
+  date_text: "5 Februari 2027"
+  date_num: "05"
   month_year: "Februari 2027"
   time_text: "08.00 WIB — Selesai" # placeholder, update when confirmed
   # ISO start/end used by countdown & Google Calendar
-  start: "2027-02-07T08:00:00+07:00"
-  end: "2027-02-07T10:00:00+07:00"
+  start: "2027-02-05T08:00:00+07:00"
+  end: "2027-02-05T10:00:00+07:00"
   venue: "Masjid Istiqlal"
   address: "Jl. Taman Wijaya Kusuma, Ps. Baru, Kecamatan Sawah Besar, Kota Jakarta Pusat, DKI Jakarta 10710"
   maps_query: "Masjid Istiqlal Jakarta"

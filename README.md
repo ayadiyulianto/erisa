@@ -2,13 +2,14 @@
 
 A single-page digital wedding invitation built with **Jekyll** for **GitHub Pages**. It has a blue floral-and-butterfly theme.
 
-Sections: Cover (personal guest name) → QS. Ar-Rum: 21 → Kedua Mempelai → Waktu & Tempat (Akad Nikah + map) → Countdown → Our Moments → Wedding Gift → Kartu Ucapan (Firebase) → Terima Kasih. Background music plays once the invitation is opened.
+Sections: Cover (personal guest name) → QS. Ar-Rum: 21 → Kedua Mempelai → Waktu & Tempat (Akad Nikah + map) → Countdown → Our Moments → Wedding Gift → Album Tamu → Kartu Ucapan (Firebase) → Terima Kasih. Guests can also share photos with filters and frames at `/album/` (see [Album Tamu](#album-tamu-guest-photos-with-filters-and-frames)). Background music plays once the invitation is opened.
 
 ## Personal guest link
 
 Add `?to=` with the guest's name (use `+` or `%20` for spaces, `%26` for `&`):
 
 ```
+https://<username>.github.io/<repository>/?to=Bapak+Budi+%26+Keluarga
 https://erisa.ayadiyulianto.my.id/?to=Bapak+Budi+%26+Keluarga
 ```
 
@@ -47,6 +48,46 @@ Gift accounts, the gift address and all photos are **placeholders**. Replace the
 5. To delete inappropriate wishes, use the Firebase Console (Firestore → `wishes`).
 
 Until it's configured, the section shows "belum dikonfigurasi" and the rest of the site works normally.
+
+## Album Tamu (guest photos with filters and frames)
+
+`/album/` is a camera page for guests. They open it from a QR code at the venue or from the **Album Tamu** button in the invitation. Each guest types their name once, takes a photo or picks one from the gallery, and chooses a filter and a frame. The photo then goes to a shared album that everyone can see right away. `/album/tayang/` is a full-screen slideshow for a TV or projector. New photos jump to the front, and a QR code sits in the corner.
+
+How it works: everything runs in the guest's browser on a `<canvas>`. The photo is cropped to 3:4 or 4:3, the filter is applied pixel by pixel, the frame and caption are drawn, and the result is saved as a JPEG of about 0.2–1 MB plus a small thumbnail. The files go to **Firebase Storage**, and the list of photos is kept in **Firestore** (collection `album`). Guests sign in anonymously behind the scenes, so the rules can tie each file to the phone that uploaded it.
+
+### Setup (once, in the Firebase Console of the same project)
+
+1. **Upgrade to Blaze** (pay as you go). Since 2024, Cloud Storage for Firebase needs this plan. One wedding's worth of photos usually stays inside the free allowance (5 GB stored), but set **a budget alert** anyway (Google Cloud Console, then Billing, then Budgets & alerts, for example US$1).
+2. **Build → Storage → Get started**. Pick location `US-CENTRAL1`, `US-EAST1` or `US-WEST1`: only those regions get the free allowance. Other regions are billed from the first byte, though still cheaply.
+3. **Storage → Rules**: paste [`storage.rules`](storage.rules), then **Publish**.
+4. **Build → Authentication → Get started → Sign-in method → Anonymous → Enable**.
+5. **Firestore → Rules** (on the `erisa-ayadiyulianto-my-id` database): paste the updated [`firestore.rules`](firestore.rules), which now has an `album` block next to `wishes`, then **Publish**.
+6. Check that `storageBucket` in `_config.yml` matches the bucket shown on the Storage page.
+
+The rules let anyone view photos. A signed-in guest can add JPEGs under 3 MB, only in their own folder `album/<uid>/`, and can never overwrite or delete anything. Firestore entries must link to the guest's own folder. You can run the rule tests locally with the Firebase emulators.
+
+### Settings (`_config.yml` → `album:`)
+
+| Key | Meaning |
+| --- | --- |
+| `collection` | Firestore collection (keep `album` unless you also change the rules) |
+| `max_per_guest` | Soft limit per phone, counted in the browser (default 30) |
+| `caption`, `caption_sub` | Text printed on the frames ("Adi & Erisa", "05 · 02 · 2027") |
+
+Filters and frames are listed at the top of [`assets/js/album-image.js`](assets/js/album-image.js). The frame artwork is in [`_includes/frames/`](_includes/frames/). Each frame is SVG built from the invitation's own flowers and butterflies, and is rendered as a portrait (`-p`, 1440×1920) and a landscape (`-l`, 1920×1440) version in `assets/img/frames/`.
+
+### During and after the event
+
+- **QR code**: [`assets/img/qr-album.svg`](assets/img/qr-album.svg) points to `https://erisa.ayadiyulianto.my.id/album/`. Print it for the tables. It's also shown on the slideshow.
+- **Slideshow**: open `/album/tayang/` on the venue laptop or TV and click **Layar penuh**. It keeps the screen awake while it's open.
+- **Remove a photo**: in the Firebase Console, delete its document in Firestore → `album`. It disappears from the gallery and the slideshow. Also delete the file in Storage under `album/<uid>/` (both `<id>.jpg` and `<id>_t.jpg`).
+- **Download everything**: in Storage, open each folder and download from there. Or with the Google Cloud CLI:
+  ```bash
+  gcloud storage cp -r gs://rafflesia-cipta-aplika.firebasestorage.app/album ./album-tamu
+  ```
+  Thumbnails end in `_t.jpg`, so you can skip them.
+
+The camera needs HTTPS, which GitHub Pages provides, or `localhost`. If a phone blocks the camera, the page offers **Buka Kamera HP** (the phone's own camera app) and **Galeri** instead.
 
 ## Music
 
