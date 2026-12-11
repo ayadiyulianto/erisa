@@ -27,6 +27,8 @@ album:
   max_per_guest: 10 # soft limit per phone (counted in the browser)
   caption: "Adi & Erisa" # script text printed on the frames
   caption_sub: "05 · 02 · 2027" # small text under it
+  open: "2026-12-05T06:00:00+07:00" # camera opens (WIB); the gallery is always visible
+  close: "2027-02-06T23:59:59+07:00" # camera closes (blank = no limit)
 
 music:
   file: "/assets/audio/gymnopedie-no-1.mp3"

@@ -16,6 +16,13 @@ script: /assets/js/album.js
     {% include divider.html %}
   </header>
 
+  <!-- Shown outside the album.open … album.close window -->
+  <div class="card album-closed" id="closed-step" hidden>
+    <svg class="icon album-closed__icon"><use href="#i-camera"/></svg>
+    <h2 class="album-closed__title" id="closed-title"></h2>
+    <p class="album-closed__text" id="closed-text"></p>
+  </div>
+
   <!-- Step 1: who are you -->
   <form class="card album-name" id="name-step" hidden>
     <label for="guest-name-input">Nama Anda</label>
@@ -63,6 +70,7 @@ script: /assets/js/album.js
     <h2 class="script album-gallery__title" id="gallery-title">Momen Bersama</h2>
     <p class="album-gallery__total" id="photo-total"></p>
     <ul class="album-grid" id="album-grid" aria-live="polite"></ul>
+    <button class="btn btn--ghost album-more" type="button" id="load-more" hidden>Muat lebih banyak</button>
   </section>
 
   <footer class="footer">

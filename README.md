@@ -73,6 +73,7 @@ The rules let anyone view photos. A signed-in guest can add JPEGs under 3 MB, on
 | `collection` | Firestore collection (keep `album` unless you also change the rules) |
 | `max_per_guest` | Soft limit per phone, counted in the browser (default 30) |
 | `caption`, `caption_sub` | Text printed on the frames ("Adi & Erisa", "05 · 02 · 2027") |
+| `open`, `close` | When guests can take and send photos (ISO time with `+07:00`). Before `open` the page says when the camera opens; after `close` it says the album is closed. The gallery is always visible. This check runs in the browser using the phone's clock, so it is a courtesy guard, not a security rule. To test before the day, temporarily set `open` to a past date. |
 
 Filters and frames are listed at the top of [`assets/js/album-image.js`](assets/js/album-image.js). The frame artwork is in [`_includes/frames/`](_includes/frames/). Each frame is SVG built from the invitation's own flowers and butterflies, and is rendered as a portrait (`-p`, 1440×1920) and a landscape (`-l`, 1920×1440) version in `assets/img/frames/`.
 

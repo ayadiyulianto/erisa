@@ -331,6 +331,13 @@ a { color: $blue; }
   .btn { margin-top: 8px; }
 }
 
+.album-closed { animation: rise .5s ease;
+  &__icon { width: 34px; height: 34px; color: $blue; }
+  &__title { font-family: $sans; font-size: 18px; font-weight: 600; color: $navy; margin: 10px 0 6px; }
+  &__text { margin: 0; color: $muted; font-size: 16px; }
+}
+.album-more { display: flex; margin: 18px auto 0; }
+
 .studio { animation: rise .5s ease; }
 .studio__who { margin: 0 0 10px; font-size: 16px; color: $muted; strong { color: $navy; } }
 .link-btn { font: inherit; color: $blue; background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
@@ -445,6 +452,7 @@ a { color: $blue; }
 
 // ===== Album CTA (invitation) =====
 .album-cta .card { padding: 30px 22px; }
+.album-cta__note { margin: 14px 0 0; color: $muted; font-size: 15px; }
 
 // ===== Reveal =====
 [data-reveal] { opacity: 0; transform: translateY(34px); transition: opacity .9s ease, transform .9s ease; }
