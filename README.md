@@ -44,8 +44,8 @@ Gift accounts, the gift address and all photos are **placeholders**. Replace the
      collection: "wishes"
    ```
    If you created a **named** database (for example `erisa-ayadiyulianto-my-id`), put its ID in `database`. Publish the rules on that same database.
-   These web keys are meant to be public. The security rules are what protect the data: anyone can read wishes and add new ones with a name of up to 50 characters and a message of up to 500, and nobody can edit or delete them from the site.
-5. To delete inappropriate wishes, use the Firebase Console (Firestore → `wishes`).
+   These web keys are meant to be public. The security rules are what protect the data: anyone can read wishes and add new ones with a name of up to 50 characters and a message of up to 500, and only admins can delete them (see [Admin](#admin-admin)).
+5. To delete inappropriate wishes, use the [admin page](#admin-admin) or the Firebase Console (Firestore → `wishes`).
 
 Until it's configured, the section shows "belum dikonfigurasi" and the rest of the site works normally.
 
@@ -64,7 +64,7 @@ How it works: everything runs in the guest's browser on a `<canvas>`. The photo 
 5. **Firestore → Rules** (on the `erisa-ayadiyulianto-my-id` database): paste the updated [`firestore.rules`](firestore.rules), which now has an `album` block next to `wishes`, then **Publish**.
 6. Check that `storageBucket` in `_config.yml` matches the bucket shown on the Storage page.
 
-The rules let anyone view photos. A signed-in guest can add JPEGs under 3 MB, only in their own folder `album/<uid>/`, and can never overwrite or delete anything. Firestore entries must link to the guest's own folder. You can run the rule tests locally with the Firebase emulators.
+The rules let anyone view photos. A signed-in guest can add JPEGs under 3 MB, only in their own folder `album/<uid>/`, and can never overwrite or delete anything. Only admins can delete (see [Admin](#admin-admin)). Firestore entries must link to the guest's own folder. You can run the rule tests locally with the Firebase emulators.
 
 ### Settings (`_config.yml` → `album:`)
 
@@ -81,14 +81,28 @@ Filters and frames are listed at the top of [`assets/js/album-image.js`](assets/
 
 - **QR code**: [`assets/img/qr-album.svg`](assets/img/qr-album.svg) points to `https://erisa.ayadiyulianto.my.id/album/`. Print it for the tables. It's also shown on the slideshow.
 - **Slideshow**: open `/album/tayang/` on the venue laptop or TV and click **Layar penuh**. It keeps the screen awake while it's open.
-- **Remove a photo**: in the Firebase Console, delete its document in Firestore → `album`. It disappears from the gallery and the slideshow. Also delete the file in Storage under `album/<uid>/` (both `<id>.jpg` and `<id>_t.jpg`).
+- **Remove a photo**: on the [admin page](#admin-admin), which deletes the entry and both files. It disappears from the gallery and the slideshow right away. By hand in the Firebase Console, delete its document in Firestore → `album` and both files in Storage under `album/<uid>/` (`<id>.jpg` and `<id>_t.jpg`).
 - **Download everything**: in Storage, open each folder and download from there. Or with the Google Cloud CLI:
   ```bash
-  gcloud storage cp -r gs://rafflesia-cipta-aplika.firebasestorage.app/album ./album-tamu
+  gcloud storage cp -r gs://erisa-ayadiyulianto-my-id/album ./album-tamu
   ```
-  Thumbnails end in `_t.jpg`, so you can skip them.
+  The bucket is the `storageBucket` in `_config.yml`. Thumbnails end in `_t.jpg`, so you can skip them.
 
 The camera needs HTTPS, which GitHub Pages provides, or `localhost`. If a phone blocks the camera, the page offers **Buka Kamera HP** (the phone's own camera app) and **Galeri** instead.
+
+## Admin (`/admin/`)
+
+A private page for moderating. Log in with email and password to see **every** wish and album photo, search by name, open full-size photos, and delete one at a time or several at once. It isn't linked from the site and asks search engines not to index it.
+
+Being logged in is not enough to delete: the rules only allow it for the admin UIDs written in them.
+
+1. **Authentication → Sign-in method → Email/Password → Enable**. Leave "Email link" off.
+2. **Authentication → Users → Add user**: your email and a strong password.
+3. Open `/admin/` and log in. The page shows your **UID**; tap **salin** to copy it.
+4. Replace `GANTI_DENGAN_UID_ADMIN` with that UID in **both** [`firestore.rules`](firestore.rules) and [`storage.rules`](storage.rules). For several admins, list them: `['uid1', 'uid2']`.
+5. Publish both rules again (Firestore → Rules on the `erisa-ayadiyulianto-my-id` database, and Storage → Rules), then reload `/admin/`.
+
+Until step 5, deleting shows "Akun ini belum terdaftar sebagai admin". A photo is deleted files first (full size and thumbnail), then its entry, so nothing is left behind in Storage.
 
 ## Music
 

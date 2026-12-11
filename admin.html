@@ -1,0 +1,61 @@
+---
+layout: album
+permalink: /admin/
+title: Admin
+description: "Halaman admin Album Tamu dan Kartu Ucapan."
+robots: noindex, nofollow
+body_class: album-page admin-page
+script: /assets/js/admin.js
+---
+{%- assign w = site.data.wedding -%}
+<main class="album admin" id="admin">
+  <header class="album__head">
+    <p class="eyebrow">Admin</p>
+    <h1 class="script album__title">{{ w.groom.nickname }} <span>&amp;</span> {{ w.bride.nickname }}</h1>
+    {% include divider.html %}
+  </header>
+
+  <p class="admin__msg" id="boot-msg">Memuat…</p>
+
+  <!-- Login -->
+  <form class="card album-name admin-login" id="login" hidden>
+    <label for="login-email">Email</label>
+    <input id="login-email" type="email" required autocomplete="username" placeholder="nama@email.com">
+    <label for="login-pass">Kata sandi</label>
+    <input id="login-pass" type="password" required autocomplete="current-password">
+    <p class="admin__error" id="login-error" role="alert"></p>
+    <button class="btn btn--primary" type="submit" id="login-btn">Masuk</button>
+  </form>
+
+  <!-- Panel -->
+  <section class="admin-panel" id="panel" hidden>
+    <div class="card admin-who">
+      <p>Masuk sebagai <strong id="who-email"></strong></p>
+      <p class="admin-who__uid">UID: <code id="who-uid"></code>
+        <button class="link-btn" type="button" id="copy-uid"><svg class="icon"><use href="#i-copy"/></svg> salin</button></p>
+      <button class="btn btn--sm btn--ghost" type="button" id="logout">Keluar</button>
+    </div>
+
+    <div class="chips admin-tabs" role="tablist" aria-label="Data">
+      <button class="chip" type="button" role="tab" data-tab="wishes" aria-pressed="true">Ucapan (<span id="count-wishes">0</span>)</button>
+      <button class="chip" type="button" role="tab" data-tab="album" aria-pressed="false">Album (<span id="count-album">0</span>)</button>
+    </div>
+
+    <input class="admin-search" id="search" type="search" placeholder="Cari nama…" aria-label="Cari nama">
+
+    <div class="admin-bar">
+      <label class="admin-bar__all"><input type="checkbox" id="select-all"> Pilih semua</label>
+      <span class="admin-bar__count" id="selected-count"></span>
+      <button class="btn btn--sm btn--danger" type="button" id="delete-selected" disabled>
+        <svg class="icon"><use href="#i-trash"/></svg> <span>Hapus terpilih</span>
+      </button>
+    </div>
+
+    <ul class="admin-list" id="wish-list" aria-live="polite"></ul>
+    <ul class="admin-grid" id="photo-grid" aria-live="polite" hidden></ul>
+  </section>
+
+  <footer class="footer">
+    <p><a href="{{ '/' | relative_url }}">← Undangan</a> · <a href="{{ '/album/' | relative_url }}">Album</a> · <a href="{{ '/album/tayang/' | relative_url }}">Mode tayang</a></p>
+  </footer>
+</main>

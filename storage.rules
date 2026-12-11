@@ -1,6 +1,11 @@
 rules_version = '2';
 service firebase.storage {
   match /b/{bucket}/o {
+    // Same admin UIDs as in firestore.rules (see README › Admin).
+    function isAdmin() {
+      return request.auth != null && request.auth.uid in ['GANTI_DENGAN_UID_ADMIN'];
+    }
+
     // Album Tamu photos: album/<uid>/<id>.jpg (full size) and album/<uid>/<id>_t.jpg (thumbnail).
     match /album/{uid}/{file} {
       // Anyone with the link can view (the gallery and slideshow are public).
@@ -15,8 +20,9 @@ service firebase.storage {
         && request.resource.size > 0
         && request.resource.size < 3 * 1024 * 1024;
 
-      // No overwrites or deletes from the site (moderate in the Firebase Console).
-      allow update, delete: if false;
+      // No overwrites; only admins can delete (from /admin/ or the Firebase Console).
+      allow update: if false;
+      allow delete: if isAdmin();
     }
 
     // Everything else is closed.
