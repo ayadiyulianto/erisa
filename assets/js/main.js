@@ -121,6 +121,18 @@
     });
   }
 
+  // ---------- Gallery: Show More ----------
+  // Photos after the first few start hidden; they fade in through the scroll reveal once shown.
+  var moreBtn = $("#gallery-more");
+  if (moreBtn) {
+    moreBtn.addEventListener("click", function () {
+      var extra = $$(".gallery__item[hidden]");
+      extra.forEach(function (el) { el.hidden = false; });
+      moreBtn.parentNode.remove();
+      if (extra[0]) extra[0].focus({ preventScroll: true });
+    });
+  }
+
   // ---------- Gallery lightbox ----------
   var lb = $("#lightbox");
   var lbImg = $("#lightbox-img");

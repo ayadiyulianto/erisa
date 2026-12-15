@@ -1,4 +1,4 @@
-# erisa — Undangan Akad Nikah Adi & Erisa
+# erisa — Undangan Akad Nikah Erisa & Adi
 
 A single-page digital wedding invitation built with **Jekyll** for **GitHub Pages**. It has a blue floral-and-butterfly theme.
 
@@ -29,7 +29,7 @@ https://erisa.ayadiyulianto.my.id/?to=Bapak+Budi+%26+Keluarga
 | Names, parents, Instagram, ayat, event, gifts, thank-you text | [`_data/wedding.yml`](_data/wedding.yml) |
 | WhatsApp invitation message | `invite.message` in [`_data/wedding.yml`](_data/wedding.yml); keep `{nama}` and `{link}` |
 | Couple photos | `assets/img/groom.*`, `assets/img/bride.*` (update `photo:` in the data file) |
-| Gallery photos | put files in `assets/img/gallery/` and list them under `gallery:` |
+| Gallery photos | put files in `assets/img/gallery/` and list them under `gallery:`. Our Moments shows the first 5, and a **Show More** button reveals the rest (change `visible` in `_includes/gallery.html`) |
 | Event time | `time_text`, `start`, `end` in `event:` (the countdown and Google Calendar use `start`/`end`) |
 | Link-preview image | replace `assets/img/og.png` with another PNG of 1200×630 px, ideally under 300 KB (WhatsApp doesn't show SVG). The names, date and venue are drawn into the picture, so redo it if they change |
 | Colours / fonts | variables at the top of [`assets/css/main.scss`](assets/css/main.scss) |
@@ -61,6 +61,8 @@ Until it's configured, the section shows "belum dikonfigurasi" and the rest of t
 
 `/album/` is a camera page for guests. They open it from a QR code at the venue or from the **Album Tamu** button in the invitation. Each guest types their name once, takes a photo or picks one from the gallery, and chooses a filter and a frame. The photo then goes to a shared album that everyone can see right away. `/album/tayang/` is a full-screen slideshow for a TV or projector. New photos jump to the front, and a QR code sits in the corner.
 
+The **Album Tamu** section of the invitation shows the 6 newest photos (one small Firestore read, made only when a guest scrolls near it). Until the first photo is shared, or if Firebase can't be reached, it shows the sample pictures `assets/img/album-sample-1..3.jpg`, marked *Contoh*.
+
 How it works: everything runs in the guest's browser on a `<canvas>`. The photo is cropped to 3:4 or 4:3, the filter is applied pixel by pixel, the frame and caption are drawn, and the result is saved as a JPEG of about 0.2–1 MB plus a small thumbnail. The files go to **Firebase Storage**, and the list of photos is kept in **Firestore** (collection `album`). Guests sign in anonymously behind the scenes, so the rules can tie each file to the phone that uploaded it.
 
 ### Setup (once, in the Firebase Console of the same project)
@@ -80,7 +82,7 @@ The rules let anyone view photos. A signed-in guest can add JPEGs under 3 MB, on
 | --- | --- |
 | `collection` | Firestore collection (keep `album` unless you also change the rules) |
 | `max_per_guest` | Soft limit per phone, counted in the browser (default 30) |
-| `caption`, `caption_sub` | Text printed on the frames ("Adi & Erisa", "05 · 02 · 2027") |
+| `caption`, `caption_sub` | Text printed on the frames ("Erisa & Adi", "05 · 02 · 2027") |
 | `open`, `close` | When guests can take and send photos (ISO time with `+07:00`). Before `open` the page says when the camera opens; after `close` it says the album is closed. The gallery is always visible. This check runs in the browser using the phone's clock, so it is a courtesy guard, not a security rule. To test before the day, temporarily set `open` to a past date. |
 
 Filters and frames are listed at the top of [`assets/js/album-image.js`](assets/js/album-image.js). The frame artwork is in [`_includes/frames/`](_includes/frames/). Each frame is SVG built from the invitation's own flowers and butterflies, and is rendered as a portrait (`-p`, 1440×1920) and a landscape (`-l`, 1920×1440) version in `assets/img/frames/`.

@@ -1,14 +1,54 @@
+{%- assign album_url = '/album/' | relative_url | append: '#gallery-title' -%}
 <section class="section album-cta" id="album-tamu">
   {% include corners.html pos="tr bl" %}
   <header class="section__head" data-reveal>
     <h2 class="script title">Album Tamu</h2>
     {% include divider.html %}
-    <p class="lead">Abadikan momen di hari bahagia kami. Ambil foto dengan bingkai khusus dan bagikan ke album bersama.</p>
+    <p class="lead">
+      Abadikan momen di hari bahagia kami. Ambil foto dengan bingkai khusus dan
+      bagikan ke album bersama.
+    </p>
   </header>
   <div class="card" data-reveal>
-    <a class="btn btn--primary" id="album-link" href="{{ '/album/' | relative_url }}">
-      <svg class="icon"><use href="#i-camera"/></svg> Buka Kamera Album
+    <p class="album-preview__caption" id="album-preview-caption">
+      Contoh foto dengan bingkai Album Tamu
+    </p>
+    {%- comment -%} Samples until guests share photos; album-preview.js swaps in
+    the newest uploads. {%- endcomment %}
+    <ul
+      class="album-grid album-preview"
+      id="album-preview"
+      data-href="{{ album_url }}"
+    >
+      {%- for i in (1..3) %}
+      <li>
+        <a
+          class="album-grid__item"
+          href="{{ album_url }}"
+          aria-label="Contoh foto album {{ i }}"
+        >
+          <img
+            src="{{ '/assets/img/album-sample-' | append: i | append: '.jpg' | relative_url }}"
+            alt=""
+            loading="lazy"
+            width="480"
+            height="640"
+          />
+          <em class="album-preview__badge">Contoh</em>
+        </a>
+      </li>
+      {%- endfor %}
+    </ul>
+    <a
+      class="btn btn--primary"
+      id="album-link"
+      href="{{ '/album/' | relative_url }}"
+    >
+      <svg class="icon"><use href="#i-camera" /></svg> Buka Kamera Album
     </a>
-    <p class="album-cta__note">Kamera dibuka pada hari acara. Foto yang sudah dibagikan bisa dilihat kapan saja.</p>
+    <p class="album-cta__note">
+      Kamera dibuka pada hari acara. Foto yang sudah dibagikan bisa dilihat
+      kapan saja.
+    </p>
   </div>
 </section>

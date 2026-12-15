@@ -1,6 +1,6 @@
 # All invitation content lives here. Edit freely.
 
-short_names: "Adi & Erisa"
+short_names: "Erisa & Adi"
 default_guest: "Tamu Undangan"
 
 quote:
@@ -53,7 +53,7 @@ invite:
 
     Dengan memohon rahmat dan ridho Allah SWT, tanpa mengurangi rasa hormat, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk hadir pada acara pernikahan kami:
 
-    *Adi & Erisa*
+    *Erisa & Adi*
     _Jum'at, 5 Februari 2027_
 
     Informasi lengkap mengenai acara dapat dilihat melalui tautan berikut:
@@ -66,7 +66,7 @@ invite:
     Wassalamu'alaikum Warahmatullahi Wabarakatuh
 
     Kami yang berbahagia,
-    _Adi & Erisa_
+    _Erisa & Adi_
 
 # Placeholder photos — replace files in assets/img/gallery/ and update the list.
 gallery:
@@ -81,14 +81,14 @@ gift:
   intro: "Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun jika memberi adalah ungkapan tanda kasih, Anda dapat memberi kado secara cashless."
   # Placeholder accounts — replace with real details.
   accounts:
-    - bank: "BCA"
-      number: "1234567890"
+    - bank: "Bank Mandiri"
+      number: "1790004267410"
       holder: "Adi Yulianto"
-    - bank: "Mandiri"
-      number: "0987654321"
+    - bank: "BCA"
+      number: "2080246661"
       holder: "Erisa Santika"
   address:
     recipient: "Adi Yulianto"
-    text: "Jl. Contoh Alamat No. 1, Jakarta" # placeholder
+    text: "Kost Attaqwa, Jl. Kebon Nanas Utara II No.16, RT.4/RW.4, Cipinang Cempedak, Kecamatan Jatinegara, Kota Jakarta Timur, DKI Jakarta 13340" # placeholder
 
 thanks: "Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu. Atas kehadiran dan doa restunya, kami ucapkan terima kasih."

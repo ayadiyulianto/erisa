@@ -4,9 +4,9 @@
   <div class="cover__inner">
     <p class="eyebrow">The Wedding of</p>
     <div class="monogram" aria-hidden="true">
-      <span>{{ w.groom.nickname | slice: 0 }}</span><i>&amp;</i><span>{{ w.bride.nickname | slice: 0 }}</span>
+      <span>{{ w.bride.nickname | slice: 0 }}</span><i>&amp;</i><span>{{ w.groom.nickname | slice: 0 }}</span>
     </div>
-    <h1 class="script cover__names">{{ w.groom.nickname }} <span>&amp;</span> {{ w.bride.nickname }}</h1>
+    <h1 class="script cover__names">{{ w.bride.nickname }} <span>&amp;</span> {{ w.groom.nickname }}</h1>
     <p class="cover__date">{{ w.event.day }}, {{ w.event.date_text }}</p>
     {% include divider.html %}
     <div class="cover__guest">
